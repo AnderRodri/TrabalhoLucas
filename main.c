@@ -7,7 +7,7 @@ int main() {
     int opcao;
 
     do {
-        printf("\n===== MENU =====\n");
+        printf("\nMENU\n");
         printf("1 - Inserir produto\n");
         printf("2 - Remover produto\n");
         printf("3 - Buscar por ID\n");
@@ -16,7 +16,13 @@ int main() {
         printf("6 - Atualizar preco\n");
         printf("0 - Sair\n");
         printf("Escolha: ");
-        scanf("%d", &opcao);
+
+        if(scanf("%d", &opcao) != 1) {
+            while(getchar() != '\n'); 
+            printf("Entrada invalida. Tente novamente.\n");
+            opcao = -1; //Mantem o Loop para mostrar o menu novamente
+            continue;
+        }
 
         if (opcao == 1) {
             int id;
@@ -41,8 +47,11 @@ int main() {
             printf("ID para remover: ");
             scanf("%d", &id);
 
-            removerProduto(s, id);
-            printf("Produto removido!\n");
+            if (removerProduto(s, id) == 1) {
+                printf("Produto removido com sucesso\n");
+            } else {
+                printf("ERRO: O produto com ID %d nao existe no sistema\n", id);
+            }
         }
 
         else if (opcao == 3) {
@@ -91,8 +100,11 @@ int main() {
             printf("Novo preco: ");
             scanf("%f", &novoPreco);
 
-            atualizarPreco(s, id, novoPreco);
-            printf("Preco atualizado!\n");
+            if (atualizarPreco(s, id, novoPreco) == 1) {
+                printf("Preco atualizado com sucesso\n");
+            } else {
+                printf("ERRO: O produto com ID %d nao existe no sistema\n", id);
+            }
         }
 
     } while (opcao != 0);

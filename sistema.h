@@ -12,7 +12,7 @@ typedef struct Sistema {
 Sistema* criarSistema();
 
 void inserirProduto(Sistema* s, int id, char* nome, float preco);
-void removerProduto(Sistema* s, int id);
-void atualizarPreco(Sistema* s, int id, float novoPreco);
+int removerProduto(Sistema* s, int id);
+int atualizarPreco(Sistema* s, int id, float novoPreco);
 
 #endif

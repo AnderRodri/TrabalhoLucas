@@ -19,21 +19,23 @@ void inserirProduto(Sistema* s, int id, char* nome, float preco) {
     s->precoTree = inserirPreco(s->precoTree, p);
 }
 
-void removerProduto(Sistema* s, int id) {
+int removerProduto(Sistema* s, int id) {
     Produto* p = buscarID(s->idTree, id);
-    if (!p) return;
+    if (!p) return 0; // Produto não existe (retorna 0)
 
     s->precoTree = removerPreco(s->precoTree, p->preco);
     s->idTree = removerID(s->idTree, id);
 
     free(p);
+    return 1;
 }
 
-void atualizarPreco(Sistema* s, int id, float novoPreco) {
+int atualizarPreco(Sistema* s, int id, float novoPreco) {
     Produto* p = buscarID(s->idTree, id);
-    if (!p) return;
+    if (!p) return 0; 
 
     s->precoTree = removerPreco(s->precoTree, p->preco);
     p->preco = novoPreco;
     s->precoTree = inserirPreco(s->precoTree, p);
+    return 1;
 }
